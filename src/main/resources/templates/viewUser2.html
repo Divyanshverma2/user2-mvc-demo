@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title> User2</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background: #f5f5f5;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        table {
+            width: 80%;
+            margin: auto;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 0 10px #bbb;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #1976d2;
+            color: white;
+        }
+
+        tr:hover {
+            background: #efefef;
+        }
+
+        .add-btn {
+            display: block;
+            width: 150px;
+            margin: 20px auto;
+            padding: 10px;
+            text-align: center;
+            background: #1976d2;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .add-btn:hover {
+            background: #125da1;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Registered User2</h2>
+
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone No</th>
+        <th>Password</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="user2 : ${lUser2}">
+        <td th:text="${user2.id}"></td>
+        <td th:text="${user2.name}"></td>
+        <td th:text="${user2.email}"></td>
+        <td th:text="${user2.phoneNo}"></td>
+        <td th:text="${user2.password}"></td>
+
+        <!-- Action Buttons -->
+        <td>
+            <a th:href="@{/user2/edit/{id}(id=${user2.id})}" class="btn btn-primary">Edit</a>
+            
+            <a th:href="@{/user2/delete/{id}(id=${user2.id})}" 
+               class="btn btn-danger"
+               onclick="return confirm('Are you sure you want to delete this user2?');">
+                Delete
+            </a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<table>
+	<tr>
+		<td><a class="add-btn" href="/registerPage"> Add New User2</a></td>
+		<td><a class="add-btn" href="/homePage">Home </a></td>
+		
+	</tr>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Success</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #e9f7ef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .box {
+            background: #fff;
+            width: 420px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .success-msg {
+            color: #28a745;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        a {
+            padding: 10px 20px;
+            background: #007bff;
+            color: #fff;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        a:hover {
+            background: #0056b3;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="box">
+    <h2>Registration Completed</h2>
+
+    <p class="success-msg" th:text="${sucess}">User registered successfully!</p>
+
+    <a href="/registerPage">Register Another User</a>
+</div>
+
+</body>
+</html>

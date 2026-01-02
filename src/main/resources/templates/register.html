@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>User2 Registration</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef4ff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            width: 420px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            color: #004aad;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            margin-bottom: 18px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            background-color: #004aad;
+            color: white;
+            padding: 12px;
+            border: none;
+            font-size: 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #007bff;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h2>User Registration</h2>
+
+	<form th:action="@{/saveData}" method="post" th:object="${user2}">
+
+        <label>User name:</label>
+		<input type="name" th:field="*{name}" required>
+
+        <label>Email:</label>
+        <input type="email" th:field="*{email}" required>
+		
+		<label>phoneNo:</label>
+		       <input type="phoneNo" th:field="*{phoneNo}" required>
+			   
+			   <label>User Role:</label>
+			   <select th:field="*{userRole}" required>
+			       <option value="">-- Select Role --</option>
+			       <option value="Student">Student</option>
+			       <option value="Teacher">Teacher</option>
+			   
+			   </select>
+			   
+			   <br/> <br/> <br/>
+		
+        <label>Password:</label>
+        <input type="password" th:field="*{password}" required>
+
+        <button type="submit">User Register</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

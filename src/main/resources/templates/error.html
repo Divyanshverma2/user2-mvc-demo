@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Error Page</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #fdecea;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .box {
+            background: #fff;
+            width: 420px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .error-msg {
+            color: #c82333;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        a {
+            padding: 10px 20px;
+            background: #6c757d;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        a:hover {
+            background: #545b62;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="box">
+    <h2>Registration Failed</h2>
+
+    <p class="error-msg" th:text="${failed}">Something went wrong!</p>
+
+    <a href="/registerPage">Try Again</a>
+</div>
+
+</body>
+</html>
